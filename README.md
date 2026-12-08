@@ -10,9 +10,10 @@ Built with **React**, **Vite**, **React Router DOM**, **Lucide React**, and **CS
 
 ## Routes & Features
 
-- **`/` (Home):** Hero section, neon-lime highlight strip, filterable product collection (`All Gear`, `Jerseys`, `Track Pants`, `Caps`), interactive product detail modal (Escape & outside-click support + size/colour selection), 3-step Custom Teamwear section, About overview, and Contact inquiry builder.
+- **`/` (Home):** Hero section, neon-lime highlight strip, filterable product collection (`All Gear`, `Jerseys`, `Track Pants`, `Caps`) with inline colour/size selection and Add-to-Bag, Quick View product modal, 3-step Custom Teamwear overview + **Interactive Custom Jersey Studio** (Front/Back SVG preview, 4 styles, 5 colourways, team/player name & number personalisation), About overview, and Contact inquiry builder.
 - **`/about` (About Page):** Brand story, teamwear philosophy, quality pillars, and production benchmarks.
-- **`/contact` (Contact Page):** Dedicated custom order inquiry form with client-side validation, automatic prefill from product modal CTAs, and frontend email draft (`mailto:` + clipboard copy) generation.
+- **`/contact` (Contact Page):** Dedicated custom order inquiry form with client-side validation, personalisation requirements, automatic prefill from product modal and jersey designer CTAs, and frontend email draft (`mailto:` + clipboard copy) generation.
+- **`/checkout` (Order Summary & Demo/Inquiry Checkout):** Connected shopping bag order summary and itemized team inquiry brief builder (no real payments collected).
 - **`*` (404 Page):** Branded fallback route with direct navigation back to `/` and `/contact`.
 - **SPA Routing:** Includes `vercel.json` rewrite rules so direct refreshes on `/about` or `/contact` resolve cleanly on Vercel.
 

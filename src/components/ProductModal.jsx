@@ -1,16 +1,31 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowUpRight, X } from 'lucide-react';
+import { ArrowUpRight, Plus, X } from 'lucide-react';
+import { SHIPPING_FEE, formatPrice } from '../data/products';
+import { useCart } from '../context/CartContext';
 
-export default function ProductModal({ product, onClose }) {
+export default function ProductModal({
+  product,
+  initialColor,
+  initialSize,
+  onClose,
+}) {
   const navigate = useNavigate();
-  const [selectedSize, setSelectedSize] = useState(product.sizes[2] || product.sizes[0]);
-  const [selectedColor, setSelectedColor] = useState(product.colors[0].name);
+  const { addToCart } = useCart();
+
+  const [selectedSize, setSelectedSize] = useState(
+    initialSize || (product.sizes.includes('M') ? 'M' : product.sizes[0])
+  );
+  const [selectedColor, setSelectedColor] = useState(
+    initialColor || product.colors[0].name
+  );
 
   useEffect(() => {
-    setSelectedSize(product.sizes[2] || product.sizes[0]);
-    setSelectedColor(product.colors[0].name);
-  }, [product]);
+    setSelectedSize(
+      initialSize || (product.sizes.includes('M') ? 'M' : product.sizes[0])
+    );
+    setSelectedColor(initialColor || product.colors[0].name);
+  }, [product, initialColor, initialSize]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -28,6 +43,21 @@ export default function ProductModal({ product, onClose }) {
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [onClose]);
+
+  const handleAddToBag = () => {
+    addToCart({
+      productId: product.id,
+      name: product.name,
+      category: product.category,
+      price: product.price,
+      image: product.image,
+      color: selectedColor,
+      size: selectedSize,
+      quantity: 1,
+      isCustom: false,
+    });
+    onClose();
+  };
 
   const handleInquire = () => {
     onClose();
@@ -86,6 +116,10 @@ export default function ProductModal({ product, onClose }) {
               <h3 id="modal-product-title" className="rk-modal__title">
                 {product.name}
               </h3>
+              <p className="rk-modal__price">
+                {formatPrice(product.price)}{' '}
+                <span>(+{formatPrice(SHIPPING_FEE)} flat shipping)</span>
+              </p>
             </div>
 
             <button
@@ -146,14 +180,25 @@ export default function ProductModal({ product, onClose }) {
             </div>
           </div>
 
-          <button
-            type="button"
-            className="rk-btn rk-btn--lime rk-modal__cta"
-            onClick={handleInquire}
-          >
-            <span>Inquire About This Product</span>
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </button>
+          <div className="rk-modal__actions">
+            <button
+              type="button"
+              className="rk-btn rk-btn--lime"
+              onClick={handleAddToBag}
+            >
+              <Plus size={15} aria-hidden="true" />
+              <span>Add to Bag — {formatPrice(product.price)}</span>
+            </button>
+
+            <button
+              type="button"
+              className="rk-btn rk-btn--outline-dark"
+              onClick={handleInquire}
+            >
+              <span>Inquire About This Product</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
     </div>

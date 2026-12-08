@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, ShoppingBag, X } from 'lucide-react';
+import { useCart } from '../context/CartContext';
 
 export function useSectionNavigator() {
   const location = useLocation();
@@ -27,6 +28,7 @@ export default function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
   const goToSection = useSectionNavigator();
+  const { itemCount, openCart } = useCart();
 
   useEffect(() => {
     setMenuOpen(false);
@@ -124,6 +126,17 @@ export default function Navbar() {
         </nav>
 
         <div className="rk-nav-actions">
+          <button
+            type="button"
+            className="rk-bag-btn"
+            onClick={openCart}
+            aria-label={`Open shopping bag with ${itemCount} items`}
+          >
+            <ShoppingBag size={16} aria-hidden="true" />
+            <span className="rk-bag-btn__label">Bag</span>
+            <span className="rk-bag-btn__count">{itemCount}</span>
+          </button>
+
           <button
             type="button"
             className="rk-btn rk-btn--lime rk-nav-cta"

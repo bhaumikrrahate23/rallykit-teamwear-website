@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import editorialPitchImg from '../assets/editorial-pitch.jpg';
+import JerseyDesigner from './JerseyDesigner';
 
 const STEPS = [
   {
@@ -27,44 +28,48 @@ export default function CustomTeamwear() {
       className="rk-teamwear"
       aria-labelledby="teamwear-heading"
     >
-      <div className="rk-container rk-teamwear__grid">
-        <div>
-          <p className="rk-eyebrow rk-eyebrow--lime">02 / CUSTOM TEAMWEAR</p>
-          <h2 id="teamwear-heading" className="rk-section-title rk-teamwear__title">
-            YOUR TEAM.
-            <span className="rk-teamwear__title-accent">YOUR IDENTITY.</span>
-          </h2>
-          <p className="rk-teamwear__lead">
-            From grassroots clubs to collegiate squads, we turn blank performance silhouettes into unmistakable team uniforms built to endure a full season.
-          </p>
+      <div className="rk-container">
+        <div className="rk-teamwear__grid">
+          <div>
+            <p className="rk-eyebrow rk-eyebrow--lime">02 / CUSTOM TEAMWEAR</p>
+            <h2 id="teamwear-heading" className="rk-section-title rk-teamwear__title">
+              YOUR TEAM.
+              <span className="rk-teamwear__title-accent">YOUR IDENTITY.</span>
+            </h2>
+            <p className="rk-teamwear__lead">
+              From grassroots clubs to collegiate squads, we turn blank performance silhouettes into unmistakable team uniforms built to endure a full season.
+            </p>
 
-          <div className="rk-teamwear__visual">
-            <img
-              src={editorialPitchImg}
-              alt="Matchday football action under stadium floodlights"
-              className="rk-teamwear__img"
-              loading="lazy"
-            />
-            <span className="rk-teamwear__badge">PRO-GRADE SUBLIMATION &amp; EMBROIDERY</span>
+            <div className="rk-teamwear__visual">
+              <img
+                src={editorialPitchImg}
+                alt="Matchday football action under stadium floodlights"
+                className="rk-teamwear__img"
+                loading="lazy"
+              />
+              <span className="rk-teamwear__badge">PRO-GRADE SUBLIMATION &amp; EMBROIDERY</span>
+            </div>
+
+            <Link to="/contact" className="rk-btn rk-btn--lime">
+              <span>Build Your Kit</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
           </div>
 
-          <Link to="/contact" className="rk-btn rk-btn--lime">
-            <span>Build Your Kit</span>
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
+          <div className="rk-steps" role="list" aria-label="Custom teamwear process">
+            {STEPS.map((step) => (
+              <div key={step.num} className="rk-step" role="listitem">
+                <span className="rk-step__num">{step.num}</span>
+                <div>
+                  <h3 className="rk-step__title">{step.title}</h3>
+                  <p className="rk-step__desc">{step.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="rk-steps" role="list" aria-label="Custom teamwear process">
-          {STEPS.map((step) => (
-            <div key={step.num} className="rk-step" role="listitem">
-              <span className="rk-step__num">{step.num}</span>
-              <div>
-                <h3 className="rk-step__title">{step.title}</h3>
-                <p className="rk-step__desc">{step.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+        <JerseyDesigner />
       </div>
     </section>
   );

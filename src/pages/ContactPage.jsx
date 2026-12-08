@@ -23,6 +23,7 @@ export default function ContactPage() {
     return {
       productType: product || 'Matchday Jersey',
       preferredColors: color || '',
+      personalisation: size ? `Sample fit ${size}, custom crest & numbering` : '',
       kitDetails: product
         ? `Interested in ${product}${size ? ` (sample fit ${size}` : ''}${
             color ? `, colourway ${color}` : ''

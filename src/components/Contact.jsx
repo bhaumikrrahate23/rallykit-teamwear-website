@@ -34,6 +34,7 @@ const INITIAL_FORM = {
   productType: 'Matchday Jersey',
   quantity: '15',
   preferredColors: '',
+  personalisation: '',
   kitDetails: '',
 };
 
@@ -48,11 +49,18 @@ export default function Contact({ prefill = null }) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    if (prefill && (prefill.productType || prefill.preferredColors || prefill.kitDetails)) {
+    if (
+      prefill &&
+      (prefill.productType ||
+        prefill.preferredColors ||
+        prefill.personalisation ||
+        prefill.kitDetails)
+    ) {
       setForm((prev) => ({
         ...prev,
         productType: prefill.productType || prev.productType,
         preferredColors: prefill.preferredColors || prev.preferredColors,
+        personalisation: prefill.personalisation || prev.personalisation,
         kitDetails: prefill.kitDetails || prev.kitDetails,
       }));
       setSubmittedBrief(null);
@@ -126,10 +134,15 @@ export default function Contact({ prefill = null }) {
         `Product Selection: ${form.productType}`,
         `Estimated Quantity: ${form.quantity} units`,
         `Preferred Colours: ${form.preferredColors.trim()}`,
+        form.personalisation.trim()
+          ? `Personalisation Requirements: ${form.personalisation.trim()}`
+          : null,
         ``,
         `Kit Details & Timeline:`,
         `${form.kitDetails.trim()}`,
-      ].join('\n');
+      ]
+        .filter((line) => line !== null)
+        .join('\n');
 
       const subject = encodeURIComponent(
         `Custom Kit Brief: ${form.teamName.trim()} — ${form.productType} (${form.quantity} units)`
@@ -401,8 +414,22 @@ export default function Contact({ prefill = null }) {
               </div>
 
               <div className="rk-field">
+                <label htmlFor="rk-personalisation" className="rk-label">
+                  Personalisation requirements
+                </label>
+                <input
+                  id="rk-personalisation"
+                  type="text"
+                  className="rk-input"
+                  placeholder="e.g. Woven crest, player names & squad numbers (1–25)"
+                  value={form.personalisation}
+                  onChange={handleChange('personalisation')}
+                />
+              </div>
+
+              <div className="rk-field">
                 <label htmlFor="rk-details" className="rk-label">
-                  Kit details *
+                  Additional message &amp; kit details *
                 </label>
                 <textarea
                   id="rk-details"

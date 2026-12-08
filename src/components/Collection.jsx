@@ -5,12 +5,16 @@ import ProductModal from './ProductModal';
 
 export default function Collection() {
   const [activeCategory, setActiveCategory] = useState('All Gear');
-  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [modalState, setModalState] = useState(null);
 
   const filteredProducts =
     activeCategory === 'All Gear'
       ? PRODUCTS
       : PRODUCTS.filter((item) => item.category === activeCategory);
+
+  const handleQuickView = (product, color, size) => {
+    setModalState({ product, color, size });
+  };
 
   return (
     <section
@@ -59,16 +63,18 @@ export default function Collection() {
             <ProductCard
               key={product.id}
               product={product}
-              onSelect={setSelectedProduct}
+              onQuickView={handleQuickView}
             />
           ))}
         </div>
       </div>
 
-      {selectedProduct && (
+      {modalState && (
         <ProductModal
-          product={selectedProduct}
-          onClose={() => setSelectedProduct(null)}
+          product={modalState.product}
+          initialColor={modalState.color}
+          initialSize={modalState.size}
+          onClose={() => setModalState(null)}
         />
       )}
     </section>
